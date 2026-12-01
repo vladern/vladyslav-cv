@@ -40,14 +40,14 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    <!-- Non-render-blocking Fonts (display=optional guarantees CLS = 0.000) -->
+    <!-- Non-render-blocking Fonts (media="print" trick + display=optional => 0ms blocking & CLS 0.000) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&display=optional"
-      onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript>
       <link

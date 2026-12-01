@@ -1,0 +1,32 @@
+# Vladyslav Kuchmenko
+
+> Lead Frontend & Product Engineer | Frontend Architecture & AI-Augmented Delivery — Elche, Spain (Remote - Spain / EMEA). Product-minded Lead Frontend Engineer with 9+ years of experience designing, migrating, and scaling high-performance web ecosystems (Astro, Next.js, Angular, TypeScript), backend integration (Java, SQL, .NET/C#), strict TDD, CI/CD, and structured AI-augmented engineering workflows (Claude Code, MCP, GentleAI).
+
+## Profile & Links
+
+- [Personal Web CV](https://vladyslav-kuchmenko.pages.dev/): Interactive Neon Tokyo web resume built with Astro, Tailwind CSS, and strict TypeScript.
+- [GitHub Profile](https://github.com/vladern): Open-source work and frontend architecture tooling.
+- [LinkedIn Profile](https://www.linkedin.com/in/vladyslav-kuchmenko-%F0%9F%87%BA%F0%9F%87%A6-966a82151): Professional experience and career history.
+- [Manfred Profile](https://mnf.red/fc4eeff2-69b5-4cbd-a7fb-69dd1d4ce4d7): Technical career profile.
+
+## Open Source
+
+- [create-fe-arch](https://github.com/vladern/frontend-arch-cli): Interactive TypeScript CLI (ESM, @clack/prompts, Biome, Vitest, GitHub Actions CI) following Functional Core, Imperative Shell that recommends and scaffolds 12 combinations of Astro, Next.js, and Angular with Modular vs. Hexagonal architectures and Low-Token vs. Strict TDD + Agentic Guardrails (CLAUDE.md, AGENTS.md, .mcp.json, GentleAI).
+
+## Experience Summary
+
+- **Durcal** (Apr 2025 – Present, Spain - Remote): Lead Frontend Developer — End-to-end frontend architecture leadership, Gatsby-to-Astro corporate site migration, Angular backoffice modernization, strict TDD, and AI-augmented workflows (Claude Code, MCP, GentleAI).
+- **Neuromobile (Marketing Activo Inteligente, S.L.)** (Feb 2022 – Mar 2025, Spain): Frontend Team Lead — Led platform rebuild and migration to Next.js with UX/UI redesign; TypeScript, Next.js, Ember.js, SCSS.
+- **Neuromobile (Marketing Activo Inteligente, S.L.)** (Apr 2021 – Feb 2022, Spain): Senior Frontend Developer — Web back-office performance and accessibility improvements (JavaScript, Ember.js, HTML, CSS).
+- **IV Solutions (Instituto de Valoraciones)** (Jul 2019 – Apr 2021, Spain): Frontend Developer — Real estate asset valuation web application (Angular, TypeScript, SCSS, MaterialUI).
+- **Everilion (Everis Group)** (Aug 2018 – Jun 2019, Spain): Solutions Assistant — Responsive POS terminal web application for service stations (Angular, TypeScript, C#, .NET Core).
+- **Everilion (Everis Group)** (Oct 2017 – Jul 2018, Spain): Frontend Intern — Frontend features and integrations (Angular, TypeScript, HTML, SCSS).
+
+## Education & Languages
+
+- **Universitat d'Alacant** (Jan 2014 – Jan 2018, Alicante, Spain): B.Sc. in Software Engineering (Grado en Ingeniería de Software).
+- **Languages:** Spanish (Native / Bilingual), Ukrainian (Native / Bilingual), English (Fluent - Professional working proficiency), Russian (Fluent), Catalan / Valencian (Fluent).
+
+## Contact
+
+- Email: `vladys.3234@gmail.com`
