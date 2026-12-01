@@ -46,7 +46,7 @@ const initialPreset = getPresetById(DEFAULT_PRESET_ID);
       <button
         id="cli-copy-btn"
         type="button"
-        class="h-7 px-2.5 rounded bg-neon-pink hover:bg-neon-pink-hover text-white border border-neon-pink font-mono text-[11px] font-medium inline-flex items-center gap-1.5 transition-all cv-glow-pink cursor-pointer"
+        class="h-7 px-2.5 rounded bg-neon-pink-solid hover:bg-neon-pink-hover text-white border border-neon-pink font-mono text-[11px] font-medium inline-flex items-center gap-1.5 transition-all cv-glow-pink cursor-pointer"
       >
         <svg
           class="w-3 h-3"
@@ -82,7 +82,7 @@ const initialPreset = getPresetById(DEFAULT_PRESET_ID);
             aria-pressed={isActive ? "true" : "false"}
             class="cli-preset-btn px-2.5 py-1 rounded font-label text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
-            <kbd class="font-mono text-[10px] opacity-80">[{preset.shortcut}]</kbd>
+            <kbd class="font-mono text-[10px]">[{preset.shortcut}]</kbd>
             <span>{preset.label}</span>
           </button>
         );
