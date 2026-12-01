@@ -1,0 +1,170 @@
+---
+import { cvData } from "@/data/cv";
+
+const { profile } = cvData;
+---
+
+<section id="top" class="flex flex-col gap-5 pb-7 border-b border-border-subtle">
+  <div class="flex flex-col md:flex-row md:items-start justify-between gap-5">
+    <div class="flex flex-col gap-1.5 max-w-xl">
+      <div class="flex items-center gap-2 no-print">
+        <span class="font-mono text-[11px] uppercase tracking-widest text-neon-cyan">
+          Curriculum Vitae
+        </span>
+        <span class="w-1 h-1 rounded-full bg-neon-cyan"></span>
+        <span class="font-mono text-[11px] text-ink-muted">Astro · Strict TS</span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary">
+        {profile.firstName}{" "}
+        <span class="text-neon-pink neon-text-pink">{profile.lastName}</span>
+      </h1>
+
+      <p class="font-display text-base sm:text-[17px] font-semibold text-neon-cyan leading-snug">
+        {profile.headline}{" "}
+        <span class="text-ink-muted font-normal block sm:inline">
+          <span class="hidden sm:inline">|</span> {profile.specialization}
+        </span>
+      </p>
+
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 font-mono text-xs text-ink-muted">
+        <span class="inline-flex items-center gap-1.5">
+          <svg
+            class="w-3.5 h-3.5 text-neon-pink no-print shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>{profile.location}</span>
+        </span>
+        <span class="print-only text-xs">
+          · {profile.email}
+        </span>
+      </div>
+
+      <!-- Plain text links shown only when printing to PDF -->
+      <div class="print-only pt-1 font-mono text-[8.5pt] print-muted">
+        <span>GitHub: {profile.links.github.display}</span>
+        <span> · LinkedIn: {profile.links.linkedin.display}</span>
+        <span> · Manfred: {profile.links.manfred.display}</span>
+      </div>
+    </div>
+
+    <!-- Interactive Quick Action Toolbar (hidden in print) -->
+    <div class="no-print flex flex-wrap md:flex-col items-start md:items-end gap-2 pt-0.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a
+          href={profile.links.github.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-8 px-2.5 rounded bg-surface-elevated hover:bg-surface-hover border border-border-subtle hover:border-neon-cyan/60 text-ink-body hover:text-neon-cyan inline-flex items-center gap-1.5 transition-colors font-mono text-xs"
+        >
+          <svg
+            class="w-3.5 h-3.5 text-neon-cyan"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m18 16 4-4-4-4" />
+            <path d="m6 8-4 4 4 4" />
+            <path d="m14.5 4-5 16" />
+          </svg>
+          <span>{profile.links.github.label}</span>
+        </a>
+
+        <a
+          href={profile.links.linkedin.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-8 px-2.5 rounded bg-surface-elevated hover:bg-surface-hover border border-border-subtle hover:border-neon-cyan/60 text-ink-body hover:text-neon-cyan inline-flex items-center gap-1.5 transition-colors font-mono text-xs"
+        >
+          <svg
+            class="w-3.5 h-3.5 text-neon-cyan"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+          <span>{profile.links.linkedin.label}</span>
+        </a>
+
+        <button
+          type="button"
+          data-copy-email
+          title={`Copy ${profile.email} (Press C)`}
+          class="h-8 px-2.5 rounded bg-surface-elevated hover:bg-surface-hover border border-border-subtle hover:border-neon-cyan/60 text-ink-body hover:text-neon-cyan inline-flex items-center gap-1.5 transition-colors font-mono text-xs cursor-pointer"
+        >
+          <svg
+            class="w-3.5 h-3.5 text-neon-cyan"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span data-copy-email-label>Email</span>
+          <kbd class="text-[10px] px-1 py-0.5 rounded bg-surface border border-border-subtle text-ink-muted">
+            C
+          </kbd>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <a
+          href={profile.links.manfred.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-8 px-2.5 rounded bg-surface hover:bg-surface-elevated border border-border-subtle hover:border-neon-cyan/60 text-ink-muted hover:text-neon-cyan inline-flex items-center gap-1.5 transition-colors font-mono text-xs"
+        >
+          <span>Manfred Profile ↗</span>
+        </a>
+
+        <button
+          type="button"
+          data-print-btn
+          class="h-8 px-3 rounded bg-neon-pink hover:bg-neon-pink-hover text-white border border-neon-pink inline-flex items-center gap-1.5 transition-all font-mono text-xs font-medium cv-glow-pink cursor-pointer"
+        >
+          <svg
+            class="w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 18 15 15" />
+          </svg>
+          <span>Export PDF</span>
+          <kbd class="text-[10px] text-white/80 ml-0.5">P</kbd>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

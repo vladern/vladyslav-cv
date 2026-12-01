@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0B0B10"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#FF2D78" stroke-width="2.5" stroke-opacity="0.7"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#E5E7EB" font-family="system-ui, sans-serif" font-weight="800" font-size="26" letter-spacing="-1">V<tspan fill="#00FFCC">K</tspan></text>
+</svg>

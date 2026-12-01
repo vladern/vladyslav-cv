@@ -1,0 +1,81 @@
+---
+import { cvData } from "@/data/cv";
+import "@/styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${cvData.profile.name} — ${cvData.profile.headline}`,
+  description = cvData.summary,
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={cvData.profile.name} />
+    <meta name="theme-color" content="#0B0B10" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="profile:first_name" content={cvData.profile.firstName} />
+    <meta property="profile:last_name" content={cvData.profile.lastName} />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash (defaults to Neon Tokyo Dark) -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = window.localStorage.getItem("vk-cv-theme");
+          const isLight = saved === "light";
+          document.documentElement.classList.toggle("dark", !isLight);
+          document.documentElement.dataset.theme = isLight ? "light" : "dark";
+        } catch {
+          document.documentElement.classList.add("dark");
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink-body font-sans antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-3 focus:py-1.5 focus:rounded focus:bg-neon-pink focus:text-white focus:font-mono focus:text-xs"
+    >
+      Skip to content
+    </a>
+
+    <slot />
+
+    <script>
+      import { initCvClient } from "@/modules/client/init";
+      initCvClient();
+    </script>
+  </body>
+</html>

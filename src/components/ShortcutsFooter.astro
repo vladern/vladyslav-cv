@@ -1,0 +1,84 @@
+---
+import { cvData } from "@/data/cv";
+---
+
+<div class="no-print max-w-3xl mx-auto px-4 md:px-8">
+  <section
+    aria-label="Keyboard shortcuts"
+    class="mt-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-ink-muted border-t border-border-subtle"
+  >
+    <div class="flex items-center gap-4 flex-wrap">
+      <span class="text-neon-cyan font-semibold">Shortcuts:</span>
+      <span class="inline-flex items-center gap-1.5">
+        <kbd
+          class="px-1.5 py-0.5 bg-surface-elevated border border-border-strong text-neon-pink text-[11px] rounded"
+        >
+          P
+        </kbd>
+        <span>Export PDF</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <kbd
+          class="px-1.5 py-0.5 bg-surface-elevated border border-border-strong text-neon-cyan text-[11px] rounded"
+        >
+          C
+        </kbd>
+        <span>Copy Email</span>
+      </span>
+      <span class="inline-flex items-center gap-1.5">
+        <kbd
+          class="px-1.5 py-0.5 bg-surface-elevated border border-border-strong text-neon-amber text-[11px] rounded"
+        >
+          1-3
+        </kbd>
+        <span>Switch CLI Presets</span>
+      </span>
+    </div>
+  </section>
+</div>
+
+<footer class="no-print w-full bg-surface border-t border-border-subtle mt-8">
+  <div
+    class="max-w-3xl mx-auto px-4 md:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-ink-muted"
+  >
+    <div class="flex items-center gap-2 text-center sm:text-left">
+      <span class="text-ink-primary font-semibold">{cvData.profile.name}</span>
+      <span>—</span>
+      <span class="text-neon-cyan">{cvData.profile.headline}</span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a
+        href={cvData.profile.links.github.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-neon-cyan transition-colors"
+      >
+        GitHub
+      </a>
+      <a
+        href={cvData.profile.links.linkedin.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-neon-cyan transition-colors"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={cvData.profile.links.manfred.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hover:text-neon-cyan transition-colors"
+      >
+        Manfred
+      </a>
+      <button
+        type="button"
+        data-copy-email
+        class="hover:text-neon-pink transition-colors cursor-pointer"
+      >
+        Email
+      </button>
+    </div>
+  </div>
+</footer>

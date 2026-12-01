@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Semantic Design Tokens: Light Editorial ↔ Neon Tokyo Dark
+   ========================================================= */
+:root {
+  color-scheme: light;
+  --bg-canvas: #fafafb;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f4f4f7;
+  --bg-surface-hover: #ececf2;
+  --bg-header: rgba(250, 250, 251, 0.88);
+  --border-subtle: #e4e4eb;
+  --border-strong: #d1d1dc;
+  --text-primary: #14141b;
+  --text-body: #272730;
+  --text-muted: #555566;
+  --accent-primary: #c81e5a;
+  --accent-primary-hover: #a61448;
+  --accent-primary-soft: rgba(200, 30, 90, 0.08);
+  --accent-secondary: #0f766e;
+  --accent-secondary-soft: rgba(15, 118, 110, 0.09);
+  --accent-tertiary: #b45309;
+  --accent-tertiary-soft: rgba(180, 83, 9, 0.1);
+  --shadow-card: 0 2px 10px rgba(15, 15, 26, 0.04);
+  --glow-primary: none;
+  --glow-secondary: none;
+  --terminal-bg: #0f0f18;
+  --terminal-bar: #161624;
+  --terminal-border: #2e2842;
+  --terminal-text: #e5e7eb;
+  --terminal-muted: #9b95b0;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #0b0b10;
+  --bg-surface: #12121b;
+  --bg-surface-elevated: #171726;
+  --bg-surface-hover: #1f1f33;
+  --bg-header: rgba(11, 11, 16, 0.86);
+  --border-subtle: #2b263d;
+  --border-strong: #3d3556;
+  --text-primary: #f3f4f6;
+  --text-body: #e5e7eb;
+  --text-muted: #a1a1aa;
+  --accent-primary: #ff2d78;
+  --accent-primary-hover: #e11d64;
+  --accent-primary-soft: rgba(255, 45, 120, 0.12);
+  --accent-secondary: #00ffcc;
+  --accent-secondary-soft: rgba(0, 255, 204, 0.1);
+  --accent-tertiary: #ffe04a;
+  --accent-tertiary-soft: rgba(255, 224, 74, 0.12);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.35);
+  --glow-primary: 0 0 14px rgba(255, 45, 120, 0.35);
+  --glow-secondary: 0 0 12px rgba(0, 255, 204, 0.22);
+  --terminal-bg: #08080e;
+  --terminal-bar: #12121e;
+  --terminal-border: #2e2842;
+  --terminal-text: #e5e7eb;
+  --terminal-muted: #9892ad;
+}
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-ink-primary: var(--text-primary);
+  --color-ink-body: var(--text-body);
+  --color-ink-muted: var(--text-muted);
+  --color-neon-pink: var(--accent-primary);
+  --color-neon-pink-hover: var(--accent-primary-hover);
+  --color-neon-pink-soft: var(--accent-primary-soft);
+  --color-neon-cyan: var(--accent-secondary);
+  --color-neon-cyan-soft: var(--accent-secondary-soft);
+  --color-neon-amber: var(--accent-tertiary);
+  --color-neon-amber-soft: var(--accent-tertiary-soft);
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-bar: var(--terminal-bar);
+  --color-terminal-border: var(--terminal-border);
+  --color-terminal-text: var(--terminal-text);
+  --color-terminal-muted: var(--terminal-muted);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--text-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+  }
+}
+
+/* =========================================================
+   Utility Components
+   ========================================================= */
+.cv-header {
+  background-color: var(--bg-header);
+  backdrop-filter: blur(12px);
+}
+
+.cv-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.cv-glow-pink {
+  box-shadow: var(--glow-primary);
+}
+
+.cv-glow-cyan {
+  box-shadow: var(--glow-secondary);
+}
+
+html.dark .neon-text-pink {
+  text-shadow: 0 0 12px rgba(255, 45, 120, 0.45);
+}
+
+html.dark .neon-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.35);
+}
+
+/* CLI Preset Button States */
+.cli-preset-btn {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-body);
+  transition: all 150ms ease;
+}
+
+.cli-preset-btn:hover {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+
+.cli-preset-btn[data-active="true"] {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: var(--glow-primary);
+}
+
+/* Toast Notification */
+#cv-toast {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+#cv-toast[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Theme Icon Visibility */
+html.dark .icon-sun {
+  display: inline-block;
+}
+html.dark .icon-moon {
+  display: none;
+}
+html:not(.dark) .icon-sun {
+  display: none;
+}
+html:not(.dark) .icon-moon {
+  display: inline-block;
+}
+
+/* Print-only helper (hidden on screen) */
+.print-only {
+  display: none;
+}
+
+/* =========================================================
+   Print Stylesheet (@media print) — Crisp B&W 1–2 Page CV
+   ========================================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 13mm;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    background-image: none !important;
+  }
+
+  html,
+  html.dark,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 9.2pt !important;
+    line-height: 1.38 !important;
+    min-height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .cv-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  section {
+    padding-top: 8pt !important;
+    padding-bottom: 8pt !important;
+    margin: 0 !important;
+    border-color: #d4d4d8 !important;
+  }
+
+  .cv-card,
+  article,
+  div {
+    background-color: transparent !important;
+  }
+
+  .cv-card {
+    border: 1px solid #d4d4d8 !important;
+    padding: 7pt 9pt !important;
+    border-radius: 3pt !important;
+  }
+
+  h1 {
+    font-size: 18pt !important;
+    line-height: 1.15 !important;
+    color: #000000 !important;
+  }
+
+  h2,
+  h3,
+  h4,
+  strong,
+  a,
+  p,
+  li,
+  span {
+    color: #000000 !important;
+  }
+
+  .print-muted {
+    color: #3f3f46 !important;
+  }
+
+  .print-badge {
+    border: 1px solid #a1a1aa !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 1pt 4pt !important;
+    font-size: 7.5pt !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-border-left {
+    border-left: 1.5pt solid #000000 !important;
+    padding-left: 8pt !important;
+  }
+
+  .print-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8pt !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

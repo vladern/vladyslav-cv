@@ -1,0 +1,148 @@
+---
+import { CLI_PRESETS, DEFAULT_PRESET_ID, getPresetById } from "./presets";
+
+const initialPreset = getPresetById(DEFAULT_PRESET_ID);
+---
+
+<div
+  id="cli-sandbox"
+  class="no-print cv-card rounded-lg p-4 sm:p-5 flex flex-col gap-3.5 border-neon-pink/40"
+>
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="w-2 h-2 rounded-full bg-neon-cyan cv-glow-cyan animate-pulse"></span>
+      <h3 class="font-mono text-xs sm:text-[13px] font-semibold text-neon-pink tracking-wide">
+        Interactive CLI Sandbox
+      </h3>
+      <span
+        class="font-mono text-[11px] px-2 py-0.5 rounded bg-surface-elevated border border-neon-cyan/35 text-neon-cyan"
+      >
+        create-fe-arch
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="cli-reset-btn"
+        type="button"
+        class="h-7 px-2.5 rounded bg-surface-elevated hover:bg-surface-hover border border-border-subtle text-ink-muted hover:text-ink-primary font-mono text-[11px] inline-flex items-center gap-1 transition-colors cursor-pointer"
+      >
+        <svg
+          class="w-3 h-3"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>Reset</span>
+      </button>
+
+      <button
+        id="cli-copy-btn"
+        type="button"
+        class="h-7 px-2.5 rounded bg-neon-pink hover:bg-neon-pink-hover text-white border border-neon-pink font-mono text-[11px] font-medium inline-flex items-center gap-1.5 transition-all cv-glow-pink cursor-pointer"
+      >
+        <svg
+          class="w-3 h-3"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </svg>
+        <span id="cli-copy-label">Copy Cmd</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 3 Clickable Presets (also triggered by keys 1, 2, 3) -->
+  <div class="flex flex-wrap items-center gap-2" role="group" aria-label="CLI architecture presets">
+    <span class="font-mono text-[11px] text-ink-muted uppercase tracking-wider mr-0.5">
+      Presets:
+    </span>
+    {
+      CLI_PRESETS.map((preset) => {
+        const isActive = preset.id === initialPreset.id;
+        return (
+          <button
+            type="button"
+            data-cli-preset={preset.id}
+            data-active={isActive ? "true" : "false"}
+            aria-pressed={isActive ? "true" : "false"}
+            class="cli-preset-btn px-2.5 py-1 rounded font-label text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <kbd class="font-mono text-[10px] opacity-80">[{preset.shortcut}]</kbd>
+            <span>{preset.label}</span>
+          </button>
+        );
+      })
+    }
+  </div>
+
+  <!-- Terminal Window (always crisp dark console for developer readability) -->
+  <div
+    class="rounded-lg overflow-hidden border border-terminal-border bg-terminal-bg text-terminal-text font-mono text-xs shadow-inner"
+  >
+    <div
+      class="flex items-center justify-between px-3.5 py-2 bg-terminal-bar border-b border-terminal-border text-[11px] text-terminal-muted select-none"
+    >
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#ff2d78]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#ffe04a]"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#00ffcc]"></span>
+        <span class="ml-2">bash — create-fe-arch</span>
+      </div>
+      <span class="text-[#00ffcc] hidden sm:inline">Press 1 / 2 / 3</span>
+    </div>
+
+    <div class="p-3.5 sm:p-4 flex flex-col gap-2.5 overflow-x-auto leading-relaxed">
+      <div class="flex items-start gap-2">
+        <span class="text-[#ff2d78] font-bold select-none">❯</span>
+        <code id="cli-command-text" class="text-[#00ffcc] font-medium break-all sm:break-normal">
+          {initialPreset.command}
+        </code>
+      </div>
+
+      <div id="cli-steps-list" class="flex flex-col gap-0.5 text-[11px] text-terminal-muted">
+        {initialPreset.steps.map((step) => <div>{step}</div>)}
+      </div>
+
+      <div id="cli-ready-line" class="text-[11px] text-[#00ffcc] font-medium">
+        ✓ {initialPreset.readyLine}
+      </div>
+
+      <div id="cli-tree-list" class="pl-1 text-[11px] leading-relaxed">
+        {
+          initialPreset.tree.map((item) => {
+            const colorClass =
+              item.highlight === "primary"
+                ? "text-[#ff2d78] font-semibold"
+                : item.highlight === "secondary"
+                  ? "text-[#00ffcc] font-semibold"
+                  : item.highlight === "tertiary"
+                    ? "text-[#ffe04a] font-semibold"
+                    : "text-[#e5e7eb]";
+            return (
+              <div class="whitespace-pre">
+                <span class="text-terminal-muted">{item.prefix}</span>
+                <span class={colorClass}>{item.name}</span>
+                {item.comment && <span class="text-[#8e88a6]">{"  # "}{item.comment}</span>}
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</div>

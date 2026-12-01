@@ -1,0 +1,21 @@
+---
+import { cvData } from "@/data/cv";
+---
+
+<section id="about" class="flex flex-col gap-3 py-6 scroll-mt-16">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="flex items-center gap-1.5 font-mono text-xs tracking-widest uppercase">
+      <span class="text-neon-pink font-bold neon-text-pink shrink-0 whitespace-nowrap">01 //</span>
+      <span class="text-ink-primary font-semibold">Summary</span>
+    </h2>
+    <span class="font-mono text-[11px] text-neon-cyan uppercase tracking-wide no-print">
+      9+ Years Experience
+    </span>
+  </div>
+
+  <div class="cv-card rounded-lg p-4 sm:p-5">
+    <p class="text-sm sm:text-[15px] leading-relaxed text-ink-body">
+      {cvData.summary}
+    </p>
+  </div>
+</section>

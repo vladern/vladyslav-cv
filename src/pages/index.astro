@@ -1,0 +1,30 @@
+---
+import EducationLanguagesSection from "@/components/EducationLanguagesSection.astro";
+import ExperienceSection from "@/components/ExperienceSection.astro";
+import Hero from "@/components/Hero.astro";
+import Navbar from "@/components/Navbar.astro";
+import ProjectsSection from "@/components/ProjectsSection.astro";
+import ShortcutsFooter from "@/components/ShortcutsFooter.astro";
+import SkillsSection from "@/components/SkillsSection.astro";
+import SummarySection from "@/components/SummarySection.astro";
+import Toast from "@/components/Toast.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout>
+  <Navbar />
+  <Toast />
+
+  <main id="main-content" class="w-full pt-8 pb-8">
+    <div class="cv-container max-w-3xl mx-auto px-4 md:px-8 flex flex-col">
+      <Hero />
+      <SummarySection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <SkillsSection />
+      <EducationLanguagesSection />
+    </div>
+  </main>
+
+  <ShortcutsFooter />
+</Layout>

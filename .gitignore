@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Local design prototypes & source drafts
+design/
+SPEC.md
+cv-source.md

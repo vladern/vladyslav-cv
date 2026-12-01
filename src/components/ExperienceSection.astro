@@ -1,0 +1,73 @@
+---
+import { cvData } from "@/data/cv";
+---
+
+<section id="experience" class="flex flex-col gap-5 py-6 scroll-mt-16">
+  <div class="flex items-center justify-between gap-2">
+    <h2 class="flex items-center gap-1.5 font-mono text-xs tracking-widest uppercase">
+      <span class="text-neon-pink font-bold neon-text-pink shrink-0 whitespace-nowrap">03 //</span>
+      <span class="text-ink-primary font-semibold">Experience</span>
+    </h2>
+    <span class="font-mono text-[11px] text-neon-cyan uppercase tracking-wide no-print">
+      Oct 2017 — Present
+    </span>
+  </div>
+
+  <div class="flex flex-col gap-6">
+    {
+      cvData.experience.map((job, idx) => {
+        const borderAccent = job.current
+          ? "border-neon-pink"
+          : idx === 1
+            ? "border-neon-cyan/70"
+            : "border-border-strong";
+        const bulletAccent = job.current
+          ? "text-neon-pink"
+          : idx === 1
+            ? "text-neon-cyan"
+            : "text-ink-muted";
+
+        return (
+          <article
+            class:list={[
+              "print-avoid-break print-border-left relative pl-4 sm:pl-5 border-l-2 flex flex-col gap-2",
+              borderAccent,
+            ]}
+          >
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <h3 class="font-display text-base font-bold text-ink-primary">{job.company}</h3>
+                <span class="text-neon-cyan text-sm font-medium">• {job.role}</span>
+              </div>
+              <span class="font-mono text-xs text-ink-muted print-muted shrink-0">
+                {job.period} · {job.location}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              {job.tags.map((tag) => (
+                <span class="print-badge font-mono text-[11px] px-2 py-0.5 rounded bg-surface-elevated border border-border-subtle text-ink-muted">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <ul class="flex flex-col gap-1.5 pt-0.5 text-sm leading-relaxed text-ink-body">
+              {job.highlights.map((item) => (
+                <li class="flex items-start gap-2">
+                  <span class:list={["select-none font-bold shrink-0", bulletAccent]}>—</span>
+                  <span>
+                    {item.lead && (
+                      <strong class="font-semibold text-ink-primary">{item.lead}: </strong>
+                    )}
+                    {item.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
