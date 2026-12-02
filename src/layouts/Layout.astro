@@ -31,14 +31,18 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://vladyslav-kuchmenko.pages.dev/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="profile:first_name" content={cvData.profile.firstName} />
     <meta property="profile:last_name" content={cvData.profile.lastName} />
 
     <!-- Twitter / X Card -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://vladyslav-kuchmenko.pages.dev/og-image.png" />
 
     <!-- Non-render-blocking Fonts (media="print" trick + display=optional => 0ms blocking & CLS 0.000) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
