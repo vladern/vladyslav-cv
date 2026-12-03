@@ -37,13 +37,32 @@ export interface ExperienceItem {
   readonly highlights: readonly ExperienceHighlight[];
 }
 
+export interface ProjectLink {
+  readonly label: string;
+  readonly url: string;
+  readonly primary?: boolean;
+}
+
+export interface ProjectSpec {
+  readonly label: string;
+  readonly value: string;
+  readonly accent: "primary" | "secondary" | "tertiary";
+}
+
 export interface ProjectItem {
   readonly id: string;
   readonly name: string;
   readonly subtitle: string;
+  readonly categoryTag: string;
+  readonly accent: "primary" | "secondary";
+  readonly coverImage: string;
+  readonly coverAlt: string;
   readonly url: string;
   readonly urlDisplay: string;
-  readonly command: string;
+  readonly command?: string;
+  readonly links: readonly ProjectLink[];
+  readonly specs?: readonly ProjectSpec[];
+  readonly hasCliSandbox?: boolean;
   readonly description: string;
   readonly badges: readonly string[];
 }
@@ -215,15 +234,82 @@ export const cvData: CvData = {
   ],
   projects: [
     {
+      id: "vr-minigames-multiplayer",
+      name: "VR MiniGames Multiplayer",
+      subtitle: "Angular 19 + A-Frame WebXR + GraphQL Yoga v5",
+      categoryTag: "WEBXR 3D · FULL-STACK",
+      accent: "secondary",
+      coverImage: "/projects/vr-minigames-cover.jpg",
+      coverAlt:
+        "VR MiniGames Multiplayer — WebXR Neon Arcade showing 3D Neon Tetris blocks and 3D stereoscopic Cyber Pong court",
+      url: "https://vr-mini-games-client.vercel.app/",
+      urlDisplay: "vr-mini-games-client.vercel.app",
+      links: [
+        {
+          label: "Play Live (VR / PC)",
+          url: "https://vr-mini-games-client.vercel.app/",
+          primary: true,
+        },
+        {
+          label: "Client",
+          url: "https://github.com/vladern/VRMiniGamesClient",
+        },
+        {
+          label: "Server",
+          url: "https://github.com/vladern/VRMiniGameServer",
+        },
+      ],
+      description:
+        "Playable 3D stereoscopic WebXR & PC arcade featuring Neon Tetris VR Cockpit and 3D Corridor Cyber Pong. Built with Angular 19 Standalone + Signals, procedural Web Audio synthwave & spatial SFX, and a TypeScript GraphQL Yoga v5 serverless API with offline fallback.",
+      badges: [
+        "Angular 19",
+        "Signals",
+        "A-Frame WebXR",
+        "Web Audio API",
+        "GraphQL Yoga v5",
+        "Vitest",
+      ],
+      specs: [
+        {
+          label: "Frontend",
+          value: "Angular 19 Signals & A-Frame",
+          accent: "primary",
+        },
+        {
+          label: "3D & Audio",
+          value: "Stereoscopic Court & Web Audio",
+          accent: "secondary",
+        },
+        {
+          label: "Backend",
+          value: "GraphQL Yoga v5 Serverless",
+          accent: "tertiary",
+        },
+      ],
+    },
+    {
       id: "create-fe-arch",
       name: "create-fe-arch",
       subtitle: "Frontend Architecture CLI",
+      categoryTag: "CLI TOOLKIT · OPEN SOURCE",
+      accent: "primary",
+      coverImage: "/projects/create-fe-arch-cover.jpg",
+      coverAlt:
+        "create-fe-arch — Frontend Architecture CLI showing isometric npx command and domain, application, ui hexagonal architecture layers",
       url: "https://github.com/vladern/frontend-arch-cli",
       urlDisplay: "github.com/vladern/frontend-arch-cli",
       command: "npx create-fe-arch",
+      links: [
+        {
+          label: "GitHub Repo",
+          url: "https://github.com/vladern/frontend-arch-cli",
+          primary: true,
+        },
+      ],
+      hasCliSandbox: true,
       description:
         "Interactive TypeScript CLI (ESM, @clack/prompts, Biome, Vitest, GitHub Actions CI) following Functional Core, Imperative Shell that recommends and scaffolds 12 combinations of modern frontend frameworks (Astro, Next.js, Angular), Modular vs. Hexagonal architectures, and Low-Token vs. Strict TDD + Agentic Guardrails (CLAUDE.md, AGENTS.md, .mcp.json, GentleAI).",
-      badges: ["TypeScript", "ESM", "@clack/prompts", "Biome", "Vitest", "GitHub Actions CI"],
+      badges: ["TypeScript", "ESM", "@clack/prompts", "Biome", "Vitest", "AI Guardrails"],
     },
   ],
   skills: [

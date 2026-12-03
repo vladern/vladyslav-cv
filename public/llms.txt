@@ -11,6 +11,7 @@
 
 ## Open Source
 
+- [VR MiniGames Multiplayer](https://vr-mini-games-client.vercel.app/): Playable 3D stereoscopic WebXR & PC arcade (Neon Tetris VR Cockpit & 3D Corridor Cyber Pong) with procedural Web Audio synthwave, Angular 19 Signals, A-Frame WebXR, and a TypeScript GraphQL Yoga v5 serverless API ([Client Repo](https://github.com/vladern/VRMiniGamesClient), [Server Repo](https://github.com/vladern/VRMiniGameServer)).
 - [create-fe-arch](https://github.com/vladern/frontend-arch-cli): Interactive TypeScript CLI (ESM, @clack/prompts, Biome, Vitest, GitHub Actions CI) following Functional Core, Imperative Shell that recommends and scaffolds 12 combinations of Astro, Next.js, and Angular with Modular vs. Hexagonal architectures and Low-Token vs. Strict TDD + Agentic Guardrails (CLAUDE.md, AGENTS.md, .mcp.json, GentleAI).
 
 ## Experience Summary

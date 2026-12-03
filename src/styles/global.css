@@ -131,6 +131,33 @@ html.dark {
   box-shadow: var(--shadow-card);
 }
 
+.project-spotlight-card {
+  transition: border-color 180ms ease;
+}
+
+.project-spotlight-card:hover {
+  border-color: rgba(255, 45, 120, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-cover-img {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project-spotlight-card:hover .project-cover-img {
+    transform: scale(1.025);
+  }
+}
+
+html.dark .project-cover-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(18, 18, 27, 0.78) 0%,
+    rgba(18, 18, 27, 0.18) 38%,
+    transparent 70%
+  );
+}
+
 .cv-glow-pink {
   box-shadow: var(--glow-primary);
 }
@@ -305,6 +332,12 @@ html:not(.dark) .icon-moon {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8pt !important;
+  }
+
+  .print-grid-3 {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6pt !important;
   }
 
   a {

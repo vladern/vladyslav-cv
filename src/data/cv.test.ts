@@ -60,13 +60,29 @@ describe("cvData source-of-truth integrity", () => {
     ]);
   });
 
-  it("includes create-fe-arch open source project with real GitHub URL", () => {
-    expect(cvData.projects).toHaveLength(1);
-    const project = cvData.projects[0];
-    expect(project?.name).toBe("create-fe-arch");
-    expect(project?.url).toBe("https://github.com/vladern/frontend-arch-cli");
-    expect(project?.description).toContain("12 combinations");
-    expect(project?.description).toContain("Functional Core, Imperative Shell");
+  it("includes both flagship open source projects with real URLs and 16:9 covers", () => {
+    expect(cvData.projects).toHaveLength(2);
+
+    const vrProject = cvData.projects[0];
+    expect(vrProject?.id).toBe("vr-minigames-multiplayer");
+    expect(vrProject?.name).toBe("VR MiniGames Multiplayer");
+    expect(vrProject?.url).toBe("https://vr-mini-games-client.vercel.app/");
+    expect(vrProject?.coverImage).toBe("/projects/vr-minigames-cover.jpg");
+    expect(vrProject?.links.map((l) => l.url)).toEqual([
+      "https://vr-mini-games-client.vercel.app/",
+      "https://github.com/vladern/VRMiniGamesClient",
+      "https://github.com/vladern/VRMiniGameServer",
+    ]);
+    expect(vrProject?.specs).toHaveLength(3);
+
+    const cliProject = cvData.projects[1];
+    expect(cliProject?.id).toBe("create-fe-arch");
+    expect(cliProject?.name).toBe("create-fe-arch");
+    expect(cliProject?.url).toBe("https://github.com/vladern/frontend-arch-cli");
+    expect(cliProject?.coverImage).toBe("/projects/create-fe-arch-cover.jpg");
+    expect(cliProject?.hasCliSandbox).toBe(true);
+    expect(cliProject?.description).toContain("12 combinations");
+    expect(cliProject?.description).toContain("Functional Core, Imperative Shell");
   });
 
   it("includes all 5 skill groups from cv-source.md", () => {
@@ -125,7 +141,6 @@ describe("cvData source-of-truth integrity", () => {
       "Redis",
       "Docker",
       "Playwright",
-      "GraphQL",
       "Microfrontends",
       "telecom",
       "logistics",
