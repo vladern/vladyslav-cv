@@ -62,7 +62,6 @@ export interface ProjectItem {
   readonly command?: string;
   readonly links: readonly ProjectLink[];
   readonly specs?: readonly ProjectSpec[];
-  readonly hasCliSandbox?: boolean;
   readonly description: string;
   readonly badges: readonly string[];
 }
@@ -306,10 +305,26 @@ export const cvData: CvData = {
           primary: true,
         },
       ],
-      hasCliSandbox: true,
       description:
         "Interactive TypeScript CLI (ESM, @clack/prompts, Biome, Vitest, GitHub Actions CI) following Functional Core, Imperative Shell that recommends and scaffolds 12 combinations of modern frontend frameworks (Astro, Next.js, Angular), Modular vs. Hexagonal architectures, and Low-Token vs. Strict TDD + Agentic Guardrails (CLAUDE.md, AGENTS.md, .mcp.json, GentleAI).",
       badges: ["TypeScript", "ESM", "@clack/prompts", "Biome", "Vitest", "AI Guardrails"],
+      specs: [
+        {
+          label: "Frameworks",
+          value: "Astro, Next.js & Angular",
+          accent: "primary",
+        },
+        {
+          label: "Architecture",
+          value: "Modular & Hexagonal",
+          accent: "secondary",
+        },
+        {
+          label: "AI Guardrails",
+          value: "Low-Token & Strict TDD",
+          accent: "tertiary",
+        },
+      ],
     },
   ],
   skills: [

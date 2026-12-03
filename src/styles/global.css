@@ -174,26 +174,6 @@ html.dark .neon-text-cyan {
   text-shadow: 0 0 10px rgba(0, 255, 204, 0.35);
 }
 
-/* CLI Preset Button States */
-.cli-preset-btn {
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-body);
-  transition: all 150ms ease;
-}
-
-.cli-preset-btn:hover {
-  border-color: var(--accent-secondary);
-  color: var(--accent-secondary);
-}
-
-.cli-preset-btn[data-active="true"] {
-  background-color: var(--accent-primary-solid);
-  border-color: var(--accent-primary);
-  color: #ffffff;
-  box-shadow: var(--glow-primary);
-}
-
 /* Toast Notification */
 #cv-toast {
   opacity: 0;

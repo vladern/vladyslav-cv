@@ -80,7 +80,7 @@ describe("cvData source-of-truth integrity", () => {
     expect(cliProject?.name).toBe("create-fe-arch");
     expect(cliProject?.url).toBe("https://github.com/vladern/frontend-arch-cli");
     expect(cliProject?.coverImage).toBe("/projects/create-fe-arch-cover.jpg");
-    expect(cliProject?.hasCliSandbox).toBe(true);
+    expect(cliProject?.specs).toHaveLength(3);
     expect(cliProject?.description).toContain("12 combinations");
     expect(cliProject?.description).toContain("Functional Core, Imperative Shell");
   });

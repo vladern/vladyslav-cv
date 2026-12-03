@@ -1,10 +1,4 @@
 import { cvData } from "@/data/cv";
-import {
-  type CliPreset,
-  DEFAULT_PRESET_ID,
-  getPresetById,
-  getPresetByShortcut,
-} from "@/modules/cli-sandbox/presets";
 import { resolveShortcutAction } from "@/modules/shortcuts/shortcuts";
 import {
   THEME_STORAGE_KEY,
@@ -63,7 +57,6 @@ export function initCvClient(options: CvClientOptions = {}): () => void {
     }
   }
 
-  let activePresetId: string = DEFAULT_PRESET_ID;
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
   const toastEl = document.getElementById("cv-toast");
@@ -112,86 +105,6 @@ export function initCvClient(options: CvClientOptions = {}): () => void {
   const stored = readStorage(THEME_STORAGE_KEY);
   applyTheme(resolveStoredTheme(stored), false);
 
-  // --- CLI Sandbox renderer ---
-  function renderPreset(preset: CliPreset): void {
-    activePresetId = preset.id;
-
-    const cmdEl = document.getElementById("cli-command-text");
-    const stepsEl = document.getElementById("cli-steps-list");
-    const readyEl = document.getElementById("cli-ready-line");
-    const treeEl = document.getElementById("cli-tree-list");
-
-    if (cmdEl) {
-      cmdEl.textContent = preset.command;
-    }
-
-    if (stepsEl) {
-      stepsEl.replaceChildren(
-        ...preset.steps.map((step) => {
-          const line = document.createElement("div");
-          line.className = "text-terminal-muted";
-          line.textContent = step;
-          return line;
-        }),
-      );
-    }
-
-    if (readyEl) {
-      readyEl.textContent = `✓ ${preset.readyLine}`;
-    }
-
-    if (treeEl) {
-      treeEl.replaceChildren(
-        ...preset.tree.map((item) => {
-          const row = document.createElement("div");
-          row.className = "whitespace-pre";
-
-          const prefixSpan = document.createElement("span");
-          prefixSpan.className = "text-terminal-muted";
-          prefixSpan.textContent = item.prefix;
-          row.appendChild(prefixSpan);
-
-          const nameSpan = document.createElement("span");
-          if (item.highlight === "primary") {
-            nameSpan.className = "text-[#ff2d78] font-semibold";
-          } else if (item.highlight === "secondary") {
-            nameSpan.className = "text-[#00ffcc] font-semibold";
-          } else if (item.highlight === "tertiary") {
-            nameSpan.className = "text-[#ffe04a] font-semibold";
-          } else {
-            nameSpan.className = "text-[#e5e7eb]";
-          }
-          nameSpan.textContent = item.name;
-          row.appendChild(nameSpan);
-
-          if (item.comment) {
-            const commentSpan = document.createElement("span");
-            commentSpan.className = "text-[#8e88a6]";
-            commentSpan.textContent = `  # ${item.comment}`;
-            row.appendChild(commentSpan);
-          }
-
-          return row;
-        }),
-      );
-    }
-
-    const presetButtons = document.querySelectorAll<HTMLButtonElement>("[data-cli-preset]");
-    for (const btn of presetButtons) {
-      const isSelected = btn.dataset.cliPreset === preset.id;
-      btn.dataset.active = String(isSelected);
-      btn.setAttribute("aria-pressed", String(isSelected));
-    }
-  }
-
-  function selectPresetById(id: string, announce = false): void {
-    const preset = getPresetById(id);
-    renderPreset(preset);
-    if (announce) {
-      showToast(`CLI Preset [${preset.shortcut}]: ${preset.label}`);
-    }
-  }
-
   // --- Copy Email helper ---
   async function copyEmail(): Promise<void> {
     try {
@@ -208,24 +121,6 @@ export function initCvClient(options: CvClientOptions = {}): () => void {
       }
     } catch {
       showToast(`Email: ${email}`);
-    }
-  }
-
-  // --- Copy CLI command helper ---
-  async function copyCliCommand(): Promise<void> {
-    const preset = getPresetById(activePresetId);
-    try {
-      await writeClipboard(preset.command);
-      showToast("Copied create-fe-arch command");
-      const label = document.getElementById("cli-copy-label");
-      if (label) {
-        label.textContent = "Copied!";
-        setTimeout(() => {
-          label.textContent = "Copy Cmd";
-        }, 1800);
-      }
-    } catch {
-      showToast(preset.command);
     }
   }
 
@@ -251,22 +146,6 @@ export function initCvClient(options: CvClientOptions = {}): () => void {
     const emailBtn = target.closest<HTMLElement>("[data-copy-email]");
     if (emailBtn) {
       void copyEmail();
-      return;
-    }
-
-    const presetBtn = target.closest<HTMLButtonElement>("[data-cli-preset]");
-    if (presetBtn?.dataset.cliPreset) {
-      selectPresetById(presetBtn.dataset.cliPreset, false);
-      return;
-    }
-
-    if (target.closest("#cli-reset-btn")) {
-      selectPresetById(DEFAULT_PRESET_ID, true);
-      return;
-    }
-
-    if (target.closest("#cli-copy-btn")) {
-      void copyCliCommand();
     }
   };
 
@@ -290,14 +169,6 @@ export function initCvClient(options: CvClientOptions = {}): () => void {
     if (action.type === "copy-email") {
       event.preventDefault();
       void copyEmail();
-      return;
-    }
-
-    if (action.type === "select-preset") {
-      const preset = getPresetByShortcut(action.shortcut);
-      if (preset) {
-        selectPresetById(preset.id, true);
-      }
     }
   };
 

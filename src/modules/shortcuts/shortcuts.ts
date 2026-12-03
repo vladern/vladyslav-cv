@@ -1,5 +1,3 @@
-import type { PresetShortcut } from "../cli-sandbox/presets";
-
 export interface ShortcutKeyInput {
   readonly key: string;
   readonly ctrlKey?: boolean;
@@ -8,10 +6,7 @@ export interface ShortcutKeyInput {
   readonly isEditableTarget?: boolean;
 }
 
-export type ShortcutAction =
-  | { readonly type: "print" }
-  | { readonly type: "copy-email" }
-  | { readonly type: "select-preset"; readonly shortcut: PresetShortcut };
+export type ShortcutAction = { readonly type: "print" } | { readonly type: "copy-email" };
 
 export function resolveShortcutAction(input: ShortcutKeyInput): ShortcutAction | null {
   if (input.isEditableTarget || input.ctrlKey || input.metaKey || input.altKey) {
@@ -26,10 +21,6 @@ export function resolveShortcutAction(input: ShortcutKeyInput): ShortcutAction |
 
   if (normalized === "c") {
     return { type: "copy-email" };
-  }
-
-  if (normalized === "1" || normalized === "2" || normalized === "3") {
-    return { type: "select-preset", shortcut: normalized };
   }
 
   return null;
