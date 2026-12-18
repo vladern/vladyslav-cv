@@ -115,7 +115,7 @@ export const cvData: CvData = {
       linkedin: {
         label: "LinkedIn",
         display: "linkedin.com/in/vladyslav-kuchmenko",
-        url: "https://www.linkedin.com/in/vladyslav-kuchmenko-%F0%9F%87%BA%F0%9F%87%A6-966a82151",
+        url: "https://www.linkedin.com/in/vladyslav-kuchmenko",
       },
       manfred: {
         label: "Manfred",
