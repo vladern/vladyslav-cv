@@ -66,10 +66,10 @@ describe("cvData source-of-truth integrity", () => {
     const vrProject = cvData.projects[0];
     expect(vrProject?.id).toBe("vr-minigames-multiplayer");
     expect(vrProject?.name).toBe("VR MiniGames Multiplayer");
-    expect(vrProject?.url).toBe("https://vr-mini-games-client.vercel.app/");
+    expect(vrProject?.url).toBe("https://vr-mini-games.vercel.app/");
     expect(vrProject?.coverImage).toBe("/projects/vr-minigames-cover.jpg");
     expect(vrProject?.links.map((l) => l.url)).toEqual([
-      "https://vr-mini-games-client.vercel.app/",
+      "https://vr-mini-games.vercel.app/",
       "https://github.com/vladern/VRMiniGamesClient",
       "https://github.com/vladern/VRMiniGameServer",
     ]);

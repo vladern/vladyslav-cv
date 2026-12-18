@@ -241,12 +241,12 @@ export const cvData: CvData = {
       coverImage: "/projects/vr-minigames-cover.jpg",
       coverAlt:
         "VR MiniGames Multiplayer — WebXR Neon Arcade showing 3D Neon Tetris blocks and 3D stereoscopic Cyber Pong court",
-      url: "https://vr-mini-games-client.vercel.app/",
-      urlDisplay: "vr-mini-games-client.vercel.app",
+      url: "https://vr-mini-games.vercel.app/",
+      urlDisplay: "vr-mini-games.vercel.app",
       links: [
         {
           label: "Play Live (VR / PC)",
-          url: "https://vr-mini-games-client.vercel.app/",
+          url: "https://vr-mini-games.vercel.app/",
           primary: true,
         },
         {
